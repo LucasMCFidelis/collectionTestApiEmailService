@@ -832,31 +832,10 @@
                 {
                   "listen": "test",
                   "script": {
-                    "exec": [
-                      "pm.test(\"Status code deve ser 200\", function () {\r",
-                      "    pm.response.to.have.status(200);\r",
-                      "});\r",
-                      "\r",
-                      "pm.test(\"Não deve expor recoveryCode em ambiente production\", function () {\r",
-                      "    const body = pm.response.json();\r",
-                      "    pm.expect(body).to.not.have.property(\"recoveryCode\");\r",
-                      "});\r",
-                      ""
-                    ],
                     "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
-                  }
-                },
-                {
-                  "listen": "prerequest",
-                  "script": {
                     "exec": [
-                      ""
-                    ],
-                    "type": "text/javascript",
-                    "packages": {},
-                    "requests": {}
+                      "const apiEnv = pm.collectionVariables.get(\"api_env\");\r\n\r\nif (apiEnv === \"production\") {\r\n    pm.test(\"Status code deve ser 200\", function () {\r\n        pm.response.to.have.status(200);\r\n    });\r\n\r\n    pm.test(\"Não deve expor recoveryCode em ambiente production\", function () {\r\n        const body = pm.response.json();\r\n        pm.expect(body).to.not.have.property(\"recoveryCode\");\r\n    });\r\n} else {\r\n    console.warn(\r\n        \"Esse teste de security-smoke não é aplicável fora do ambiente production. \" +\r\n        \"Por favor, execute-o apenas em production. Para mais informações de como simular \" +\r\n        \"esse ambiente consulte o repositório do emailService.\"\r\n    );\r\n\r\n    pm.test(\"Security smoke test deve ser executado em production\", function () {\r\n        pm.expect.fail(\r\n            `Teste não aplicável ao ambiente atual: \"${apiEnv}\". Execute-o apenas em production.`\r\n        );\r\n    });\r\n}"
+                    ]
                   }
                 }
               ],
@@ -865,8 +844,7 @@
                 "header": [
                   {
                     "key": "X-Mock-Scenario",
-                    "value": "SUCCESS_GET_USER",
-                    "type": "text"
+                    "value": "SUCCESS_GET_USER"
                   }
                 ],
                 "body": {
