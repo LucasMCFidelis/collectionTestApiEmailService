@@ -73,7 +73,7 @@
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Mock-Scenario",
+                    "key": "X-Mock-User-Scenario",
                     "value": "SUCCESS_GET_USER",
                     "type": "text"
                   }
@@ -221,7 +221,7 @@
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Mock-Scenario",
+                    "key": "X-Mock-User-Scenario",
                     "value": "USER_NOT_FOUND",
                     "type": "text"
                   }
@@ -795,7 +795,7 @@
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Mock-Scenario",
+                    "key": "X-Mock-User-Scenario",
                     "value": "SUCCESS_GET_USER",
                     "type": "text"
                   }
@@ -843,7 +843,7 @@
                 "method": "POST",
                 "header": [
                   {
-                    "key": "X-Mock-Scenario",
+                    "key": "X-Mock-User-Scenario",
                     "value": "SUCCESS_GET_USER"
                   }
                 ],
@@ -897,7 +897,7 @@
           "    };\r",
           "\r",
           "    if (pm.environment.get(\"useMock\") === \"true\" && scenario) {\r",
-          "        headers[\"x-mock-scenario\"] = scenario;\r",
+          "        headers[\"x-mock-user-scenario\"] = scenario;\r",
           "    }\r",
           "\r",
           "    pm.sendRequest({\r",
